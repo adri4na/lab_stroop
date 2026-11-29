@@ -2,7 +2,54 @@
 <html>
   <head>
     <title>My experiment</title>
-    <script src="jspsych/jspsych.js"></script>
+    <script src="https://unpkg.com/jspsych@8.3.0"></script>
+    <script src="https://unpkg.com/@jspsych/plugin-html-keyboard-response@2.2.0"></script>
+    <link href="https://unpkg.com/jspsych@8.3.0/css/jspsych.css" rel="stylesheet" type="text/css" />
+    <style type="text/css">
+    .red {color : red}
+    .blue {color : blue }
+    </style>
+
   </head>
   <body></body>
+
+  <script>
+    
+
+    /* initialize jsPsych */
+    var jsPsych = initJsPsych();
+
+    /* create timeline */
+    var timeline = [];
+
+    /* define welcome message trial */
+    var welcome_instructions = {
+  type: jsPsychHtmlKeyboardResponse,
+  stimulus: `
+    
+    <p>Welcome to the experiment.</p>
+    <p>In this experiment, a colored word will appear 
+    in the screen.</p><p>If the word <strong>matches</strong> its color (e.g <span class="red">RED</span>), 
+    press the <kbd>RIGHT KEY</kbd> on the keyboard as fast as you can.</p>
+    <p>If the word <strong>does not match</strong> its color (e.g. <span class="blue">RED</span>),
+    press the <kbd>LEFT KEY</kbd> as fast as you can.</p>
+    &nbsp;
+    &nbsp;
+
+    <div style='width: 700px;'>    
+    <div style='float: left;'><p class='small'><strong>MISMATCHED</strong></p>
+    <kbd>&#x2190;</kbd> </div>
+    <div style='float: right;'><p class='small'><strong>MATCHED</strong></p>
+    <kbd>&#x2192;</kbd> </div>
+    </div>
+    <p>Ready ? Press any key to begin.</p>
+  `
+};
+    timeline.push(welcome_instructions);
+
+    /* start the experiment */
+    jsPsych.run(timeline);
+ 
+
+  </script>
 </html>
