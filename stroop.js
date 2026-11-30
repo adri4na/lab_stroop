@@ -38,7 +38,32 @@ var colours = [
 ];
 
 
+
+/* generate 4 congruent + 4 incongruent stimuli */
+var stimuli = [];
+colours.forEach(function (c, i) {
+  var next = colours[(i + 1) % colours.length];
+  stimuli.push({ word: c.name.toUpperCase(), ink: c.name, key: c.key, condition: 'congruent' });
+  stimuli.push({ word: c.name.toUpperCase(), ink: next.name, key: next.key, condition: 'incongruent' });
+});
+
+/* randomise order and adds each trial to timeline */
+jsPsych.randomization.shuffle(stimuli).forEach(function (item, index) {
+  timeline.push({
+    type: jsPsychHtmlKeyboardResponse,
+    stimulus: `<span class="stimulus ${item.ink}">${item.word}</span>`,
+    choices: ['r', 'b', 'g', 'y'],
+    data: {
+      stroop_trial: true,
+      trial_number: index + 1,
+      word: item.word,
+      ink_colour: item.ink,
+      condition: item.condition,
+      correct_key: item.key
+    }
+  });
+});
+
+
 /* start the experiment */
 jsPsych.run(timeline);
-
- 
