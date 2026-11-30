@@ -40,15 +40,54 @@ var colours = [
 
 
 /* generate 4 congruent + 4 incongruent stimuli */
-var stimuli = [];
-colours.forEach(function (c, i) {
-  var next = colours[(i + 1) % colours.length];
-  stimuli.push({ word: c.name.toUpperCase(), ink: c.name, key: c.key, condition: 'congruent' });
-  stimuli.push({ word: c.name.toUpperCase(), ink: next.name, key: next.key, condition: 'incongruent' });
+// var stimuli = [];
+// colours.forEach(function (c, i) {
+//   var next = colours[(i + 1) % colours.length];
+//   stimuli.push({ word: c.name.toUpperCase(), ink: c.name, key: c.key, condition: 'congruent' });
+//   stimuli.push({ word: c.name.toUpperCase(), ink: next.name, key: next.key, condition: 'incongruent' });
+// });
+
+
+/* Separate all 4 congruent pairs and all 12 incongruent pairs */
+var congruentPool = [];
+var incongruentPool = [];
+
+colours.forEach(function (wordObj) {
+  colours.forEach(function (inkObj) {
+    var isCongruent = wordObj.name === inkObj.name;
+    var item = {
+      word: wordObj.name.toUpperCase(),
+      ink: inkObj.name,
+      key: inkObj.key,
+      condition: isCongruent ? 'congruent' : 'incongruent'
+    };
+
+    if (isCongruent) {
+      congruentPool.push(item);
+    } else {
+      incongruentPool.push(item);
+    }
+  });
 });
 
+/* 16 congruent (4 x 4) and 16 incongruent (12 + 4) trials = 32 total */
+var congruentTrials = [].concat(
+  congruentPool,
+  congruentPool,
+  congruentPool,
+  congruentPool
+);
+
+var incongruentTrials = incongruentPool.concat(
+  jsPsych.randomization.sampleWithoutReplacement(incongruentPool, 4)
+);
+
+var stimuli = jsPsych.randomization.shuffle(
+  congruentTrials.concat(incongruentTrials)
+);
+
 /* randomise order and adds each trial to timeline */
-jsPsych.randomization.shuffle(stimuli).forEach(function (item, index) {
+stimuli.forEach(function (item, index) {
   timeline.push({
     type: jsPsychHtmlKeyboardResponse,
     stimulus: `<span class="stimulus ${item.ink}">${item.word}</span>`,
@@ -67,6 +106,7 @@ jsPsych.randomization.shuffle(stimuli).forEach(function (item, index) {
     }
   });
 });
+
 
 /* function to manage the CSV file */
 function downloadCSV() {
