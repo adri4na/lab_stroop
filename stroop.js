@@ -91,5 +91,19 @@ function downloadCSV() {
   link.click();
 }
 
+/* final screen with download button */
+var end_screen = {
+  type: jsPsychHtmlKeyboardResponse,
+  stimulus: `
+    <p>Experiment finished! Thank you.</p>
+    <button id="download-btn">Download CSV</button>
+  `,
+  choices: 'NO_KEYS',
+  on_load: function () {
+    document.getElementById('download-btn').addEventListener('click', downloadCSV);
+  }
+};
+timeline.push(end_screen);
+
 /* start the experiment */
 jsPsych.run(timeline);
