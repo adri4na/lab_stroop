@@ -1,6 +1,6 @@
 html, body, #experiment {
   height: 100%;
-  margin: 0;
+  margin: 10;
 }
 
 .red { color: red; }
@@ -8,13 +8,15 @@ html, body, #experiment {
 .green { color: green; }
 .yellow { color: khaki; }
 
-.word {
+.stimulus {
   font-size: 277px;
   font-weight: bold;
 }
 
-#legend {
+#mapping {
   position: fixed;
   bottom: 20px;
+  width: 100%;
+  text-align: center;
   font-size: 18px;
 }
