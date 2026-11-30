@@ -1,0 +1,19 @@
+body {
+  margin: 0;
+  font-family: sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.word {
+  font-size: 64px;
+  font-weight: bold;
+}
+
+#legend {
+  position: fixed;
+  bottom: 20px;
+  font-size: 18px;
+}
