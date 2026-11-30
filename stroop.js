@@ -60,10 +60,36 @@ jsPsych.randomization.shuffle(stimuli).forEach(function (item, index) {
       ink_colour: item.ink,
       condition: item.condition,
       correct_key: item.key
+    },
+    on_finish: function (data) {
+      data.key_pressed = data.response;
+      data.correct = data.response === data.correct_key;
     }
   });
 });
 
+/* function to manage the CSV file */
+function downloadCSV() {
+  var rows = jsPsych.data.get().filter({ stroop_trial: true }).values();
+  var header = 'trial_number,word,ink_colour,condition,key_pressed,correct,rt';
+  var lines = rows.map(function (r) {
+    return [ /* varaibles to save*/
+      r.trial_number,
+      r.word,
+      r.ink_colour,
+      r.condition,
+      r.key_pressed,
+      r.correct,
+      Math.round(r.rt)
+    ].join(',');
+  });
+
+  var blob = new Blob([[header, ...lines].join('\n')], { type: 'text/csv' });
+  var link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = 'stroop_results.csv';
+  link.click();
+}
 
 /* start the experiment */
 jsPsych.run(timeline);
